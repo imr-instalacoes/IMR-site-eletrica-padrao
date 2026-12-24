@@ -1,0 +1,22 @@
+name: Renomear index temporário
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Renomear arquivo para index.html
+        run: |
+          mv site-imr-modelo-mathyas.html index.html
+          git config user.name "imr-instalacoes"
+          git config user.email "imr-instalacoes@users.noreply.github.com"
+          git add index.html
+          git rm --cached site-imr-modelo-mathyas.html || true
+          git commit -m "Pin original do Google Maps e texto Google Maps no rodapé" || echo "Nada para commitar"
+          git push
