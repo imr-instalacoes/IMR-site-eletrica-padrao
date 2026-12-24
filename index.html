@@ -3,486 +3,1318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Padrão Elétrica – Instalações e Manutenções Elétricas Residenciais</title>
+<!-- ===== SEO ===== -->
+<title>IMR Instalações e Manutenções em Mossoró e Tibau</title>
+<meta name="description" content="IMR Instalações e Manutenções em Mossoró e Tibau: elétrica, hidráulica, CFTV, portões, móveis e reformas. Segurança e pontualidade. Peça um orçamento.">
+<link rel="canonical" href="https://seudominio.com.br/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="IMR-Instalações e Manutenções">
+<meta property="og:title" content="IMR Instalações e Manutenções em Mossoró e Tibau">
+<meta property="og:description" content="Elétrica, hidráulica, CFTV, portões eletrônicos, móveis e reformas residenciais em Mossoró e Tibau. A sua casa em boas mãos.">
+<meta property="og:url" content="https://seudominio.com.br/">
+<meta property="og:image" content="https://seudominio.com.br/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IMR Instalações e Manutenções em Mossoró e Tibau">
+<meta name="twitter:description" content="Elétrica, hidráulica, CFTV, portões eletrônicos, móveis e reformas residenciais. A sua casa em boas mãos.">
+<meta name="twitter:image" content="https://seudominio.com.br/logo.png">
+<link rel="icon" href="logo.png" type="image/png">
+<!-- ===== FONTES (Google Fonts) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- ===== SCHEMA.ORG: GeneralContractor ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  "name": "IMR-Instalações e Manutenções",
+  "description": "Instalações e manutenções residenciais em Mossoró e Tibau: elétrica, hidráulica, CFTV, portões eletrônicos, móveis e reformas.",
+  "slogan": "A sua casa em boas mãos",
+  "foundingDate": "2026",
+  "telephone": "+5584999245817",
+  "email": "imr2029c@gmail.com",
+  "url": "https://seudominio.com.br/",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Antônio Pereira Batista, nº 80, bairro Santa Júlia",
+    "addressLocality": "Mossoró",
+    "addressRegion": "RN",
+    "addressCountry": "BR"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "areaServed": ["Mossoró", "Tibau"],
+  "sameAs": [
+    "https://www.instagram.com/imr.mossoro",
+    "https://www.facebook.com/jairalmeidagomes",
+    "https://www.linkedin.com/in/jair-almeida-108ba5211/",
+    "https://www.tiktok.com/@jairalmeida65",
+    "https://www.youtube.com/@IMR-Instalações_Manutenções"
+  ]
+}
+</script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap');
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --orange: #cc4e00;
-    --orange-light: #e05a00;
-    --dark: #1a1a1a;
-    --gray: #f5f5f5;
-    --text: #333;
-    --white: #fff;
+/* ============================================================
+   IMR-Instalações e Manutenções — CSS (tudo embutido)
+   Paleta derivada de #da4d16 (laranja) e #073678 (azul),
+   com contraste AA (WCAG 2.2). Mobile-first.
+   ============================================================ */
+:root{
+  /* Cores da marca */
+  --cor-principal:#da4d16;          /* laranja da marca — só texto grande e detalhes */
+  --cor-principal-escuro:#a83a0c;   /* laranja escuro — botões e texto pequeno (AA) */
+  --cor-principal-hover:#8c2f09;
+  --cor-principal-claro:#fdeee6;    /* fundo suave laranja */
+  --cor-apoio:#073678;              /* azul da marca */
+  --cor-apoio-claro:#0b4d94;
+  --cor-apoio-muito-claro:#e8f0f8;  /* fundo suave azul */
+  /* Paleta derivada */
+  --fundo:#ffffff;
+  --superficie:#f5f7fa;
+  --superficie-2:#eef2f6;
+  --texto:#16222e;
+  --texto-secundario:#4b5c6b;
+  --borda:#d9e0e8;
+  --sucesso:#1e7d32;
+  --erro:#b3261e;
+  --sombra:0 8px 24px rgba(7,54,120,.12);
+  --sombra-pequena:0 2px 8px rgba(7,54,120,.10);
+  --raio:14px;
+  --raio-pequeno:10px;
+  --fonte-titulo:'Archivo',Arial,Helvetica,sans-serif;
+  --fonte-texto:'Inter',Arial,Helvetica,sans-serif;
+  --largura-max:1180px;
+  --altura-header:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--fonte-texto);
+  font-size:1rem;line-height:1.6;color:var(--texto);
+  background:var(--fundo);
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--cor-apoio-claro)}
+a:hover{color:var(--cor-principal-escuro)}
+h1,h2,h3{font-family:var(--fonte-titulo);line-height:1.15;color:var(--cor-apoio)}
+h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:800;margin-bottom:.5rem}
+h3{font-size:1.15rem;font-weight:700}
+p{margin-bottom:.9rem}
+ul{list-style:none}
+::selection{background:var(--cor-principal);color:#fff}
+/* Foco visível (acessibilidade) */
+:focus-visible{outline:3px solid var(--cor-principal);outline-offset:2px;border-radius:4px}
+/* Link "Pular para o conteúdo" */
+.pular-conteudo{
+  position:absolute;left:1rem;top:-4rem;z-index:200;
+  background:var(--cor-apoio);color:#fff;padding:.7rem 1.1rem;
+  border-radius:0 0 10px 10px;font-weight:600;text-decoration:none;
+  transition:top .2s ease;
+}
+.pular-conteudo:focus{top:0;color:#fff}
+.container{width:100%;max-width:var(--largura-max);margin:0 auto;padding:0 1.1rem}
+.secao{padding:4.2rem 0;scroll-margin-top:calc(var(--altura-header) + 12px)}
+.secao--cinza{background:var(--superficie)}
+.secao--azul{background:var(--cor-apoio);color:#fff}
+.secao--azul h2,.secao--azul h3{color:#fff}
+.cabecalho-secao{max-width:720px;margin:0 auto 2.4rem;text-align:center}
+.cabecalho-secao .etiqueta{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cor-principal-escuro);
+  background:var(--cor-principal-claro);border-radius:999px;padding:.3rem .9rem;margin-bottom:.7rem;
+}
+.secao--azul .cabecalho-secao .etiqueta{background:rgba(255,255,255,.14);color:#ffd9c4}
+.cabecalho-secao p{color:var(--texto-secundario)}
+.secao--azul .cabecalho-secao p{color:#d6e3f0}
+/* Botões */
+.botao{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:48px;padding:.8rem 1.5rem;border-radius:999px;border:2px solid transparent;
+  font-family:var(--fonte-titulo);font-weight:700;font-size:1rem;line-height:1.2;
+  text-decoration:none;cursor:pointer;text-align:center;
+  transition:background .2s ease,transform .15s ease,border-color .2s ease;
+}
+.botao:active{transform:scale(.98)}
+.botao--principal{background:var(--cor-principal-escuro);color:#fff}
+.botao--principal:hover{background:var(--cor-principal-hover);color:#fff}
+.botao--whatsapp{background:#1e7d32;color:#fff}
+.botao--whatsapp:hover{background:#166127;color:#fff}
+.botao--contorno{background:transparent;color:#fff;border-color:#fff}
+.botao--contorno:hover{background:rgba(255,255,255,.14);color:#fff}
+.botao--azul{background:var(--cor-apoio);color:#fff}
+.botao--azul:hover{background:var(--cor-apoio-claro);color:#fff}
+.botao--grande{font-size:1.1rem;padding:1rem 2rem;min-height:56px}
+/* ============================================================
+   HEADER FIXO (encolhe ao rolar)
+   ============================================================ */
+.cabecalho{
+  position:fixed;inset:0 0 auto 0;z-index:100;height:var(--altura-header);
+  background:rgba(255,255,255,.97);border-bottom:1px solid var(--borda);
+  transition:height .25s ease,box-shadow .25s ease;
+}
+.cabecalho--encolhido{height:60px;box-shadow:0 4px 18px rgba(7,54,120,.12)}
+.cabecalho .container{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-height:44px}
+.logo img{height:52px;width:auto;max-width:200px;object-fit:contain}
+.cabecalho--encolhido .logo img{height:44px}
+.logo__texto{
+  display:none;font-family:var(--fonte-titulo);font-weight:800;font-size:1.25rem;
+  color:var(--cor-apoio);line-height:1.1;white-space:nowrap;
+}
+.logo__texto span{color:var(--cor-principal)}
+.menu-principal{display:flex;align-items:center;gap:.25rem}
+.menu-principal a{
+  display:inline-flex;align-items:center;min-height:44px;padding:.4rem .7rem;
+  font-weight:600;font-size:.95rem;color:var(--texto);text-decoration:none;border-radius:8px;
+}
+.menu-principal a:hover{color:var(--cor-principal-escuro);background:var(--cor-principal-claro)}
+.menu-principal a.ativo{color:var(--cor-principal-escuro);background:var(--cor-principal-claro)}
+.menu-principal .botao{margin-left:.6rem;padding:.55rem 1.1rem;min-height:44px;font-size:.95rem}
+.botao-menu{
+  display:none;background:none;border:2px solid var(--borda);border-radius:10px;
+  width:48px;height:48px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.botao-menu span{display:block;width:24px;height:3px;background:var(--cor-apoio);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+.botao-menu[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.botao-menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+.botao-menu[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* ============================================================
+   HERO (#inicio)
+   ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding-top:var(--altura-header);color:#fff;overflow:hidden;
+  background:var(--cor-apoio);
+}
+.hero__fundo{position:absolute;inset:0;z-index:0}
+.hero__fundo img{width:100%;height:100%;object-fit:cover}
+.hero__fundo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,54,120,.62) 0%,rgba(7,54,120,.55) 45%,rgba(7,54,120,.88) 100%);
+}
+.hero__conteudo{position:relative;z-index:1;padding:5rem 0 2.2rem;max-width:780px}
+.hero__etiqueta{
+  display:inline-block;background:var(--cor-principal);color:#fff;font-weight:700;
+  font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;
+  border-radius:999px;padding:.35rem 1rem;margin-bottom:1rem;
+}
+.hero h1{color:#fff;margin-bottom:1rem}
+.hero h1 .destaque{color:#ffb38a}
+.hero__subtitulo{font-size:clamp(1.05rem,2.6vw,1.3rem);color:#e8f0f8;max-width:640px;margin-bottom:1.8rem}
+.hero__acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:2.2rem}
+.hero__info{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.95rem;color:#d6e3f0}
+.hero__info strong{color:#fff}
+.hero__info a{color:#fff}
+/* Faixa de diferenciais logo abaixo do hero */
+.faixa-diferenciais{background:var(--cor-principal-escuro);color:#fff;padding:1.1rem 0}
+.faixa-diferenciais ul{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;justify-content:center}
+.faixa-diferenciais li{display:flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem}
+.faixa-diferenciais svg{flex:none;width:20px;height:20px}
+/* ============================================================
+   SOBRE (#sobre)
+   ============================================================ */
+.sobre__grade{display:grid;gap:2.2rem;align-items:center}
+.sobre__foto{border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/3;background:var(--superficie-2)}
+.sobre__foto img{width:100%;height:100%;object-fit:cover}
+.sobre__texto h2{margin-bottom:.8rem}
+.sobre__lista-diferenciais{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.2rem;margin:1.2rem 0}
+.sobre__lista-diferenciais li{display:flex;gap:.5rem;align-items:flex-start;font-weight:600}
+.sobre__lista-diferenciais svg{flex:none;width:20px;height:20px;margin-top:.15rem;color:var(--sucesso)}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}
+.numeros__item{
+  background:var(--superficie);border:1px solid var(--borda);border-radius:var(--raio);
+  padding:1.2rem;text-align:center;
+}
+.numeros__valor{font-family:var(--fonte-titulo);font-size:2.1rem;font-weight:800;color:var(--cor-principal-escuro);line-height:1}
+.numeros__rotulo{font-size:.9rem;color:var(--texto-secundario);font-weight:600;margin-top:.3rem}
+/* ============================================================
+   SERVIÇOS (#servicos) — cards
+   ============================================================ */
+.grade-servicos{display:grid;gap:1.2rem}
+.cartao-servico{
+  background:var(--fundo);border:1px solid var(--borda);border-radius:var(--raio);
+  padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;
+  box-shadow:var(--sombra-pequena);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.cartao-servico:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--cor-principal)}
+.cartao-servico__icone{
+  width:56px;height:56px;border-radius:14px;background:var(--cor-principal-claro);
+  display:flex;align-items:center;justify-content:center;color:var(--cor-principal-escuro);
+}
+.cartao-servico__icone svg{width:30px;height:30px}
+.cartao-servico h3{color:var(--cor-apoio)}
+.cartao-servico p{color:var(--texto-secundario);font-size:.96rem;flex:1}
+.cartao-servico__paraquem{font-size:.88rem;background:var(--cor-apoio-muito-claro);border-radius:8px;padding:.45rem .7rem;color:var(--cor-apoio)}
+.cartao-servico__paraquem strong{color:var(--cor-apoio)}
+.cartao-servico .botao{align-self:flex-start;min-height:44px;padding:.55rem 1.1rem;font-size:.92rem}
+/* ============================================================
+   ÁREAS DE ATUAÇÃO (#areas)
+   ============================================================ */
+.grade-areas{display:grid;gap:1rem}
+.area{
+  background:var(--fundo);border:1px solid var(--borda);border-radius:var(--raio);
+  padding:1.4rem;box-shadow:var(--sombra-pequena);
+}
+.area h3{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.area h3 svg{flex:none;width:24px;height:24px;color:var(--cor-principal-escuro)}
+.area p{color:var(--texto-secundario);margin-bottom:0}
+.area p:last-child{margin-bottom:0}
+/* ============================================================
+   OBRAS (#portfolio) — grade filtrável + lightbox
+   ============================================================ */
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.8rem}
+.filtros button{
+  min-height:44px;padding:.55rem 1.1rem;border-radius:999px;cursor:pointer;
+  border:2px solid var(--borda);background:var(--fundo);font-weight:700;font-size:.92rem;
+  font-family:var(--fonte-titulo);color:var(--texto);
+}
+.filtros button:hover{border-color:var(--cor-principal)}
+.filtros button[aria-pressed="true"]{background:var(--cor-apoio);border-color:var(--cor-apoio);color:#fff}
+.grade-obras{display:grid;gap:1.1rem}
+.obra{
+  position:relative;border-radius:var(--raio);overflow:hidden;background:var(--superficie-2);
+  border:1px solid var(--borda);cursor:pointer;padding:0;text-align:left;font-family:var(--fonte-texto);
+  box-shadow:var(--sombra-pequena);
+}
+.obra img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s ease}
+.obra:hover img,.obra:focus-visible img{transform:scale(1.04)}
+.obra__legenda{padding:.9rem 1rem;background:var(--fundo)}
+.obra__legenda h3{font-size:1rem;margin-bottom:.15rem}
+.obra__legenda p{font-size:.88rem;color:var(--texto-secundario);margin-bottom:0}
+.obra__categoria{
+  position:absolute;top:.7rem;left:.7rem;background:var(--cor-apoio);color:#fff;
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  border-radius:999px;padding:.25rem .7rem;
+}
+.obra[hidden]{display:none}
+/* ============================================================
+   GALERIA (#galeria)
+   ============================================================ */
+.grade-galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.galeria__item{
+  border:0;padding:0;cursor:pointer;border-radius:var(--raio);overflow:hidden;
+  background:var(--superficie-2);aspect-ratio:4/3;position:relative;
+}
+.galeria__item img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.galeria__item:hover img,.galeria__item:focus-visible img{transform:scale(1.05)}
+/* Foto que falhou: plano B em gradiente nas cores da marca */
+.foto-falhou{background:linear-gradient(135deg,var(--cor-apoio) 0%,var(--cor-principal) 100%)!important}
+/* ============================================================
+   DEPOIMENTOS (#depoimentos)
+   ============================================================ */
+.depoimentos__carrossel{
+  display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:.6rem;scrollbar-width:thin;
+}
+.depoimento{
+  flex:0 0 88%;scroll-snap-align:center;background:var(--fundo);
+  border:1px solid var(--borda);border-radius:var(--raio);padding:1.6rem;
+  box-shadow:var(--sombra-pequena);
+}
+.depoimento__estrelas{color:var(--cor-principal);letter-spacing:.15em;font-size:1.1rem;margin-bottom:.6rem}
+.depoimento blockquote{font-size:1.05rem;line-height:1.55;margin-bottom:.9rem}
+.depoimento__autor{font-weight:700;color:var(--cor-apoio)}
+.depoimento__autor small{display:block;font-weight:500;color:var(--texto-secundario)}
+.depoimento--preencher{border-style:dashed;background:var(--superficie)}
+.depoimento--preencher blockquote{color:var(--texto-secundario)}
+.marcador-preencher{
+  display:inline-block;background:#fff3cd;color:#7a5b00;border:1px dashed #c9a227;
+  border-radius:8px;padding:.15rem .5rem;font-size:.85rem;font-weight:700;
+}
+.depoimentos__controles{display:flex;gap:.7rem;justify-content:center;align-items:center;margin-top:1.4rem;flex-wrap:wrap}
+.botao-seta{
+  min-width:48px;min-height:48px;border-radius:50%;border:2px solid var(--cor-apoio);
+  background:var(--fundo);color:var(--cor-apoio);font-size:1.3rem;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.botao-seta:hover{background:var(--cor-apoio);color:#fff}
+/* ============================================================
+   AGENDAMENTO (#agendamento) e CONTATO (#contato)
+   ============================================================ */
+.agendamento__caixa{
+  max-width:760px;margin:0 auto;background:var(--fundo);border:1px solid var(--borda);
+  border-radius:var(--raio);box-shadow:var(--sombra);padding:1.8rem;
+}
+.formulario{display:grid;gap:1rem}
+.campo{display:flex;flex-direction:column;gap:.3rem}
+.campo label{font-weight:600;font-size:.95rem}
+.campo label .obrigatorio{color:var(--erro)}
+.campo input,.campo select,.campo textarea{
+  width:100%;min-height:48px;padding:.7rem .9rem;border:2px solid var(--borda);
+  border-radius:10px;font:inherit;font-size:1rem;color:var(--texto);background:#fff;
+}
+.campo textarea{min-height:120px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--cor-apoio);outline:none;box-shadow:0 0 0 3px rgba(7,54,120,.18)}
+.campo input:invalid,.campo select:invalid,.campo textarea:invalid{border-color:var(--erro)}
+.campo__ajuda{font-size:.85rem;color:var(--texto-secundario)}
+.formulario__botoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem}
+.formulario__nota{font-size:.88rem;color:var(--texto-secundario);margin-top:.6rem}
+.contato__grade{display:grid;gap:2rem}
+.contato__info h3{margin-bottom:.8rem}
+.contato__lista{display:grid;gap:.9rem;margin-bottom:1.4rem}
+.contato__lista li{display:flex;gap:.7rem;align-items:flex-start}
+.contato__lista svg{flex:none;width:22px;height:22px;color:var(--cor-principal-escuro);margin-top:.2rem}
+.contato__lista a{color:var(--texto);text-decoration:none;font-weight:600}
+.contato__lista a:hover{color:var(--cor-principal-escuro)}
+.redes-sociais{display:flex;flex-wrap:wrap;gap:.6rem}
+.redes-sociais a{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.5rem .9rem;
+  border:1.5px solid var(--borda);border-radius:999px;text-decoration:none;font-weight:600;
+  font-size:.92rem;color:var(--cor-apoio);
+}
+.redes-sociais a:hover{border-color:var(--cor-principal);color:var(--cor-principal-escuro)}
+.mapa{border:0;width:100%;min-height:320px;border-radius:var(--raio);margin-top:1.6rem}
+/* ============================================================
+   FAIXA DE CHAMADA FINAL
+   ============================================================ */
+.chamada-final{background:var(--cor-principal);color:#fff;text-align:center;padding:3.4rem 0}
+.chamada-final h2{color:#fff;margin-bottom:.6rem}
+.chamada-final p{color:#ffe9dd;max-width:640px;margin:0 auto 1.6rem}
+.chamada-final .botao--whatsapp{background:#fff;color:#166127}
+.chamada-final .botao--whatsapp:hover{background:#e8f5e9;color:#166127}
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.rodape{background:#0a1f3a;color:#c8d6e4;padding:3rem 0 1.4rem}
+.rodape a{color:#e8f0f8}
+.rodape__grade{display:grid;gap:2rem}
+.rodape h3{color:#fff;font-size:1.05rem;margin-bottom:.8rem}
+.rodape ul{display:grid;gap:.45rem}
+.rodape ul a{text-decoration:none}
+.rodape ul a:hover{color:#ffb38a}
+.rodape .logo__texto{color:#fff}
+.rodape__creditos-foto{font-size:.82rem;color:#8fa8bf;margin-top:1.2rem}
+.rodape__base{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;font-size:.88rem;
+}
+.rodape__base a{color:#e8f0f8}
+/* ============================================================
+   BOTÃO FLUTUANTE DE WHATSAPP e VOLTAR AO TOPO
+   ============================================================ */
+.whatsapp-flutuante{
+  position:fixed;right:1rem;bottom:1rem;z-index:90;width:60px;height:60px;border-radius:50%;
+  background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);text-decoration:none;
+}
+.whatsapp-flutuante:hover{background:#1eb856;color:#fff}
+.whatsapp-flutuante svg{width:32px;height:32px}
+.voltar-topo{
+  position:fixed;right:1.35rem;bottom:5.4rem;z-index:90;width:48px;height:48px;border-radius:50%;
+  border:0;background:var(--cor-apoio);color:#fff;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease;
+}
+.voltar-topo.visivel{opacity:1;visibility:visible}
+.voltar-topo:hover{background:var(--cor-apoio-claro)}
+/* ============================================================
+   COOKIES (LGPD) e DIÁLOGOS
+   ============================================================ */
+.aviso-cookies{
+  position:fixed;left:0;right:0;bottom:0;z-index:120;background:#0a1f3a;color:#fff;
+  padding:1rem 0;box-shadow:0 -4px 24px rgba(0,0,0,.3);
+}
+.aviso-cookies[hidden]{display:none}
+.aviso-cookies .container{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.aviso-cookies p{margin:0;font-size:.92rem;max-width:640px}
+.aviso-cookies a{color:#ffd9c4}
+.aviso-cookies__botoes{display:flex;gap:.6rem;flex-wrap:wrap}
+.aviso-cookies .botao{min-height:44px;padding:.55rem 1.2rem;font-size:.92rem}
+dialog{
+  border:0;border-radius:var(--raio);padding:0;max-width:min(680px,92vw);width:100%;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);color:var(--texto);
+}
+dialog::backdrop{background:rgba(7,20,40,.65)}
+.dialogo__cabecalho{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.2rem 1.5rem;border-bottom:1px solid var(--borda);
+}
+.dialogo__cabecalho h2{font-size:1.3rem;margin:0}
+.dialogo__corpo{padding:1.5rem;max-height:62vh;overflow:auto}
+.dialogo__corpo h3{margin:1.1rem 0 .3rem}
+.dialogo__corpo h3:first-child{margin-top:0}
+.dialogo__corpo p{color:var(--texto-secundario)}
+.botao-fechar{
+  min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--borda);
+  background:#fff;font-size:1.2rem;cursor:pointer;color:var(--texto);
+}
+.botao-fechar:hover{border-color:var(--cor-principal);color:var(--cor-principal-escuro)}
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:150;background:rgba(5,15,30,.92);display:none;
+  align-items:center;justify-content:center;flex-direction:column;padding:1rem;
+}
+.lightbox.aberto{display:flex}
+.lightbox figure{max-width:min(960px,94vw);text-align:center}
+.lightbox img{max-height:74vh;width:auto;max-width:94vw;margin:0 auto;border-radius:10px;object-fit:contain}
+.lightbox figcaption{color:#fff;margin-top:.8rem;font-size:.95rem}
+.lightbox__fechar{
+  position:absolute;top:1rem;right:1rem;min-width:48px;min-height:48px;border-radius:50%;
+  border:2px solid #fff;background:transparent;color:#fff;font-size:1.3rem;cursor:pointer;
+}
+.lightbox__navegacao{display:flex;gap:.8rem;margin-top:1rem}
+/* Animação de entrada ao rolar */
+.revelar{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.revelar.visivel{opacity:1;transform:none}
+/* ============================================================
+   RESPONSIVO — breakpoints 600px, 900px e 1200px
+   ============================================================ */
+@media (max-width:899px){
+  .menu-principal{
+    position:fixed;top:var(--altura-header);right:0;left:0;z-index:99;
+    flex-direction:column;align-items:stretch;background:#fff;
+    border-bottom:1px solid var(--borda);padding:.8rem 1.1rem 1.2rem;
+    box-shadow:0 16px 30px rgba(7,54,120,.14);display:none;
   }
-
-  body { font-family: 'Open Sans', sans-serif; color: var(--text); }
-
-  /* NAV */
-  nav {
-    background: #fff;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 60px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    position: sticky; top: 0; z-index: 100;
-  }
-  nav img.logo { height: 52px; }
-  nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
-  nav ul li a {
-    text-decoration: none; color: var(--text);
-    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px;
-    transition: color 0.2s;
-  }
-  nav ul li a:hover { color: var(--orange); }
-  .btn-cta {
-    background: var(--orange); color: #fff;
-    padding: 10px 22px; border-radius: 4px;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px;
-    text-decoration: none; transition: background 0.2s;
-  }
-  .btn-cta:hover { background: var(--orange-light); color: #fff; }
-
-  /* HERO */
-  .hero {
-    position: relative; min-height: 320px;
-    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-      url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=80') center/cover no-repeat;
-    display: flex; align-items: center; padding: 60px 60px;
-  }
-  .hero-content { max-width: 520px; }
-  .hero-content h1 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: 2.2rem; color: #fff; line-height: 1.25; margin-bottom: 20px;
-  }
-  .hero-content p { color: #ddd; font-size: 1rem; margin-bottom: 28px; line-height: 1.6; }
-  .btn-orange {
-    background: var(--orange); color: #fff;
-    padding: 13px 30px; border-radius: 4px; text-decoration: none;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
-    display: inline-block; transition: background 0.2s;
-  }
-  .btn-orange:hover { background: var(--orange-light); }
-
-  /* SERVICES */
-  .services { padding: 60px 60px; background: #fff; }
-  .services h2 {
-    text-align: center; font-family: 'Montserrat', sans-serif;
-    font-weight: 700; font-size: 1.7rem; margin-bottom: 36px; color: var(--dark);
-  }
-  .services-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-  }
-  .service-card {
-    border: 1px solid #e8e8e8; border-radius: 8px; overflow: hidden;
-    transition: box-shadow 0.2s;
-  }
-  .service-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.12); }
-  .service-card-header {
-    display: flex; align-items: center; gap: 10px;
-    padding: 14px 16px; background: #fff;
-  }
-  .service-card-header .icon { color: var(--orange); font-size: 1.5rem; }
-  .service-card-header span {
-    font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: 0.88rem; color: var(--dark); line-height: 1.3;
-  }
-  .service-card img { width: 100%; height: 140px; object-fit: cover; }
-
-  /* WHY CHOOSE */
-  .why { background: var(--gray); padding: 50px 60px; }
-  .why-inner { display: flex; gap: 60px; align-items: flex-start; }
-  .why-icons { display: flex; gap: 40px; flex: 1; justify-content: center; }
-  .why-icon-item { text-align: center; }
-  .why-icon-item .icon-circle {
-    width: 70px; height: 70px; border: 2px solid var(--orange);
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 10px; font-size: 1.8rem; color: var(--orange);
-  }
-  .why-icon-item p {
-    font-family: 'Montserrat', sans-serif; font-weight: 700;
-    font-size: 0.82rem; color: var(--dark); line-height: 1.3; text-align: center;
-  }
-  .why-text h3 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: 1.3rem; color: var(--dark); margin-bottom: 12px;
-  }
-  .why-text ul { list-style: none; }
-  .why-text ul li {
-    font-size: 0.95rem; color: var(--text); padding: 4px 0;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .why-text ul li::before { content: "•"; color: var(--orange); font-size: 1.2rem; }
-
-  /* PROJECTS BANNER */
-  .projects-banner {
-    display: flex; align-items: stretch; background: #fff;
-  }
-  .projects-banner-img {
-    flex: 1;
-    background: url('assets/images/imagem1.png') center/cover no-repeat;
-    min-height: 260px;
-  }
-  .projects-banner-content {
-    flex: 1; padding: 50px 50px;
-    display: flex; flex-direction: column; justify-content: center;
-  }
-  .projects-banner-content h2 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: 1.6rem; color: var(--dark); margin-bottom: 12px;
-  }
-  .projects-banner-content p { font-size: 0.92rem; color: #555; margin-bottom: 24px; line-height: 1.6; }
-
-  /* CONTACT SECTION */
-  .contact-section {
-    display: flex; gap: 0; background: #fff; padding: 60px 60px; gap: 60px; align-items: flex-start;
-  }
-  .contact-form { flex: 1; }
-  .contact-form h3 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: 1.3rem; margin-bottom: 20px; color: var(--dark);
-  }
-  .contact-form label {
-    display: block; font-size: 0.85rem; font-weight: 600;
-    color: var(--dark); margin-bottom: 5px;
-  }
-  .contact-form input,
-  .contact-form textarea {
-    width: 100%; border: 1px solid #ccc; border-radius: 4px;
-    padding: 10px 12px; font-size: 0.92rem; margin-bottom: 14px;
-    font-family: 'Open Sans', sans-serif; outline: none;
-    transition: border-color 0.2s;
-  }
-  .contact-form input:focus,
-  .contact-form textarea:focus { border-color: var(--orange); }
-  .contact-form textarea { min-height: 110px; resize: vertical; }
-  .contact-form button {
-    background: var(--orange); color: #fff;
-    border: none; padding: 12px 32px; border-radius: 4px;
-    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .contact-form button:hover { background: var(--orange-light); }
-  .contact-form button:disabled { background: #aaa; cursor: not-allowed; }
-
-  .msg-sucesso {
-    display: none; background: #e6f9ee; border: 1px solid #4caf50;
-    color: #256029; padding: 12px 16px; border-radius: 4px;
-    font-size: 0.92rem; margin-top: 12px;
-  }
-
-  .contact-info { flex: 0 0 300px; }
-  .contact-info img { width: 100%; border-radius: 8px; margin-bottom: 20px; object-fit: cover; height: 200px; }
-  .contact-info h3 {
-    font-family: 'Montserrat', sans-serif; font-weight: 800;
-    font-size: 1.1rem; color: var(--dark); margin-bottom: 14px;
-  }
-  .contact-info p { font-size: 0.88rem; color: #555; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-  .contact-info p a { color: var(--orange); text-decoration: none; }
-  .contact-info p a:hover { text-decoration: underline; }
-
-  /* FOOTER */
-  footer {
-    background: var(--dark); color: #ccc;
-    display: flex; flex-wrap: wrap; gap: 40px;
-    padding: 40px 60px; align-items: flex-start;
-  }
-  .footer-col { flex: 1; min-width: 180px; }
-  .footer-col h4 {
-    font-family: 'Montserrat', sans-serif; font-weight: 700;
-    color: #fff; font-size: 0.95rem; margin-bottom: 14px;
-  }
-  .footer-col p, .footer-col a {
-    font-size: 0.85rem; color: #aaa; display: block;
-    margin-bottom: 6px; text-decoration: none;
-  }
-  .footer-col a:hover { color: var(--orange); }
-  .footer-col .social { display: flex; gap: 12px; margin-top: 8px; }
-  .footer-col .social a {
-    width: 36px; height: 36px; background: #333;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 1rem; text-decoration: none;
-    transition: background 0.2s;
-  }
-  .footer-col .social a:hover { background: var(--orange); }
-  .footer-bottom {
-    background: #111; text-align: center;
-    padding: 14px 60px; font-size: 0.8rem; color: #666;
-  }
-
-  @media (max-width: 900px) {
-    nav { padding: 12px 20px; }
-    nav ul { gap: 14px; }
-    .hero { padding: 50px 20px; }
-    .hero-content h1 { font-size: 1.5rem; }
-    .services { padding: 40px 20px; }
-    .services-grid { grid-template-columns: repeat(2, 1fr); }
-    .why { padding: 40px 20px; }
-    .why-inner { flex-direction: column; }
-    .projects-banner { flex-direction: column; }
-    .projects-banner-img { min-height: 200px; }
-    .projects-banner-content { padding: 30px 24px; }
-    .contact-section { flex-direction: column; padding: 40px 20px; gap: 30px; }
-    .contact-info { flex: unset; width: 100%; }
-    footer { padding: 30px 20px; }
-    .footer-bottom { padding: 14px 20px; }
-  }
-  @media (max-width: 600px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .why-icons { flex-wrap: wrap; gap: 24px; }
-    nav ul { display: none; }
-  }
+  .menu-principal.aberto{display:flex}
+  .menu-principal a{padding:.7rem .8rem;font-size:1.05rem}
+  .menu-principal .botao{margin:.6rem 0 0;justify-content:center}
+  .botao-menu{display:flex}
+}
+@media (min-width:600px){
+  .grade-servicos{grid-template-columns:repeat(2,1fr)}
+  .grade-areas{grid-template-columns:repeat(2,1fr)}
+  .grade-obras{grid-template-columns:repeat(2,1fr)}
+  .grade-galeria{grid-template-columns:repeat(3,1fr)}
+  .formulario--duas-colunas{grid-template-columns:1fr 1fr}
+  .formulario--duas-colunas .campo--largo{grid-column:1/-1}
+  .depoimento{flex-basis:70%}
+  .rodape__grade{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .sobre__grade{grid-template-columns:1fr 1fr}
+  .grade-servicos{grid-template-columns:repeat(3,1fr)}
+  .grade-areas{grid-template-columns:repeat(3,1fr)}
+  .grade-obras{grid-template-columns:repeat(3,1fr)}
+  .contato__grade{grid-template-columns:1fr 1.2fr}
+  .depoimento{flex-basis:48%}
+  .rodape__grade{grid-template-columns:1.4fr 1fr 1fr 1.2fr}
+}
+@media (min-width:1200px){
+  .grade-servicos{grid-template-columns:repeat(4,1fr)}
+}
+/* Redução de movimento */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revelar{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- NAV -->
-<nav>
-  <img class="logo" src="assets/images/imagem2.png" alt="Padrão Elétrica">
-  <ul>
-    <li><a href="#inicio">Home</a></li>
-    <li><a href="#servicos">Serviços</a></li>
-    <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#contato">Contato</a></li>
-    <li><a class="btn-cta" href="#contato">Contato Rápido</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="hero-content">
-    <h1>Elétrica Padrão: Sua Solução Profissional em Eletricidade Residencial.</h1>
-    <p>Instalações, manutenções e projetos elétricos com segurança, pontualidade e qualidade garantida.</p>
-    <a class="btn-orange" href="#contato">Fale Conosco</a>
+<!-- ===== HEADER FIXO ===== -->
+<header class="cabecalho" id="cabecalho">
+  <div class="container">
+    <a class="logo" href="#inicio" aria-label="IMR-Instalações e Manutenções — voltar ao início">
+      <img src="logo.png" alt="IMR-Instalações e Manutenções" width="200" height="52" onerror="this.style.display='none';document.getElementById('logo-texto').style.display='inline-block'">
+      <span class="logo__texto" id="logo-texto">IMR<span> Instalações e Manutenções</span></span>
+    </a>
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu-principal" id="menu-principal" aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#areas">Áreas de atuação</a>
+      <a href="#portfolio">Obras</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+      <a class="botao botao--principal" href="#agendamento">Solicitar orçamento</a>
+    </nav>
   </div>
-</section>
+</header>
 
-<!-- SERVICES -->
-<section class="services" id="servicos">
-  <h2>Serviços</h2>
-  <div class="services-grid">
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">🔌</span>
-        <span>Instalações e Manutenções Elétricas Residenciais e Prediais</span>
-      </div>
-      <img src="assets/images/imagem3.png" alt="Instalações Residenciais e Prediais">
-    </div>
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">📷</span>
-        <span>Instalações e Manutenções em Circuitos de Câmeras (CFTV)</span>
-      </div>
-      <img src="assets/images/imagem4.png" alt="Câmeras CFTV">
-    </div>
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">🚗</span>
-        <span>Instalações e Manutenções em Motores de Portões</span>
-      </div>
-      <img src="assets/images/imagem5.png" alt="Motores de Portões">
-    </div>
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">📞</span>
-        <span>Instalações e Manutenções em Interfones e Vídeo Porteiros</span>
-      </div>
-      <img src="assets/images/imagem6.png" alt="Interfones e Vídeo Porteiros">
-    </div>
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">👁️</span>
-        <span>Instalações e Manutenções em Sensores de Presença</span>
-      </div>
-      <img src="assets/images/imagem7.png" alt="Sensores de Presença">
-    </div>
-
-    <div class="service-card">
-      <div class="service-card-header">
-        <span class="icon">💡</span>
-        <span>Instalações e Manutenções em Luminárias LED</span>
-      </div>
-      <img src="assets/images/imagem8.png" alt="Luminárias LED">
-    </div>
-
+<main id="conteudo">
+<!-- ===== SEÇÃO: INÍCIO (hero) ===== -->
+<section class="hero" id="inicio" aria-label="Início">
+  <div class="hero__fundo">
+    <!-- FOTO: Pexels, https://www.pexels.com/photo/two-electricians-working-on-utility-pole-10130749/, Chris F -->
+    <img src="https://images.pexels.com/photos/10130749/pexels-photo-10130749.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="Dois eletricistas com equipamentos de segurança trabalhando em poste de energia sob céu azul" width="1920" height="1280" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
   </div>
-</section>
-
-<!-- WHY CHOOSE -->
-<section class="why">
-  <div class="why-inner">
-    <div class="why-icons">
-      <div class="why-icon-item">
-        <div class="icon-circle">⏱️</div>
-        <p>Pontualidade</p>
-      </div>
-      <div class="why-icon-item">
-        <div class="icon-circle">🛡️</div>
-        <p>Segurança<br>(NR10)</p>
-      </div>
-      <div class="why-icon-item">
-        <div class="icon-circle">👷</div>
-        <p>Profissionalismo</p>
-      </div>
-      <div class="why-icon-item">
-        <div class="icon-circle">✅</div>
-        <p>Garantia</p>
-      </div>
+  <div class="container hero__conteudo">
+    <span class="hero__etiqueta">Mossoró e Tibau • Residências e condomínios</span>
+    <h1>A sua casa <span class="destaque">em boas mãos</span></h1>
+    <p class="hero__subtitulo">Instalações e manutenções residenciais em Mossoró e Tibau: elétrica, hidráulica, CFTV, portões eletrônicos, móveis e reformas — com perfeição, organização, pontualidade e segurança.</p>
+    <div class="hero__acoes">
+      <a class="botao botao--principal botao--grande" href="#agendamento">Solicitar orçamento</a>
+      <a class="botao botao--whatsapp botao--grande" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20IMR." target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
-    <div class="why-text">
-      <h3>Por Que Escolher a Padrão?</h3>
-      <ul>
-        <li>Segurança e Conformidade/NBR 5410/NR-10</li>
-        <li>Profissionais certificados NR10</li>
-        <li>Pontualidade garantida</li>
-        <li>Garantia em todos os serviços</li>
-        <li>Atendimento seg. a sex. das 8h às 17h</li>
-      </ul>
+    <div class="hero__info">
+      <span><strong>Atendimento:</strong> Seg. a Sex., 8h às 17h</span>
+      <span><strong>Telefone:</strong> <a href="tel:+5584999245817">(84) 99924-5817</a></span>
+      <span><strong>Clientes atendidos:</strong> 100</span>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS BANNER -->
-<section class="projects-banner" id="projetos">
-  <div class="projects-banner-img"></div>
-  <div class="projects-banner-content">
-    <h2>Projetos Elétricos</h2>
-    <p>Inspeções e manutenções completas para o seu imóvel residencial ou predial. Trabalhamos com segurança e qualidade em cada detalhe do projeto elétrico.</p>
-    <a class="btn-orange" href="#contato">Contratar</a>
+<!-- Faixa curta de diferenciais -->
+<div class="faixa-diferenciais" aria-label="Diferenciais da IMR">
+  <div class="container">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Perfeição</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Organização</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pontualidade</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Compromisso</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Normatização</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Segurança</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== SEÇÃO: SOBRE ===== -->
+<section class="secao" id="sobre" aria-label="Sobre a empresa">
+  <div class="container">
+    <div class="sobre__grade">
+      <div class="sobre__foto revelar">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/electrician-by-fuse-box-17842832/, Fatih Yurtman -->
+        <img src="https://images.pexels.com/photos/17842832/pexels-photo-17842832.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Eletricista com equipamentos de segurança trabalhando em quadro elétrico externo" width="1200" height="800" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </div>
+      <div class="sobre__texto revelar">
+        <h2>Quem é a IMR</h2>
+        <p>A <strong>IMR-Instalações e Manutenções</strong> nasceu em 2026, em Mossoró, para cuidar da casa dos nossos clientes como se fosse a nossa. Atendemos residências e condomínios em Mossoró e Tibau com todos os tipos de serviços residenciais — da instalação elétrica à reforma completa.</p>
+        <p><strong>Nossa missão:</strong> entregar cada serviço com perfeição, organização e pontualidade, seguindo as normas técnicas e de segurança, para que você viva tranquilo dentro de casa.</p>
+        <ul class="sobre__lista-diferenciais">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Perfeição em cada detalhe</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Organização do início ao fim</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Pontualidade no combinado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Compromisso com o cliente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Normatização (NBR 5410 e NR-10)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Segurança em primeiro lugar</li>
+        </ul>
+        <div class="numeros">
+          <div class="numeros__item">
+            <div class="numeros__valor">1</div>
+            <div class="numeros__rotulo">ano de atuação</div>
+          </div>
+          <div class="numeros__item">
+            <div class="numeros__valor">100</div>
+            <div class="numeros__rotulo">clientes atendidos</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-section" id="contato">
-  <div class="contact-form">
-    <h3>Entre em Contato</h3>
-    <label for="nome">Nome</label>
-    <input type="text" id="nome" placeholder="Seu nome completo" autocomplete="off">
-
-    <label for="whatsapp">WhatsApp</label>
-    <input type="tel" id="whatsapp" placeholder="(84) 99924-5817" autocomplete="off">
-
-    <label for="email-input">E-mail</label>
-    <input type="email" id="email-input" placeholder="seuemail@exemplo.com" autocomplete="off">
-
-    <label for="mensagem">Mensagem</label>
-    <textarea id="mensagem" placeholder="Descreva o serviço que você precisa..."></textarea>
-
-    <button type="button" id="btn-enviar" onclick="enviarFormulario()">Enviar Mensagem</button>
-    <div class="msg-sucesso" id="msg-sucesso">✅ Mensagem enviada com sucesso! Em breve entraremos em contato.</div>
-  </div>
-
-  <div class="contact-info">
-    <img src="assets/images/imagem9.png" alt="Contato">
-    <h3>Contato</h3>
-    <p>🏢 <strong>Elétrica Padrão</strong></p>
-    <p>📍 Mossoró – RN</p>
-    <p>📞 <a href="tel:84999245817">(84) 99924-5817</a></p>
-    <p>✉️ <a href="mailto:padraoeletrica1000@gmail.com">padraoeletrica1000@gmail.com</a></p>
-    <p>🕐 Seg. a Sex. — 8h às 17h</p>
+<!-- ===== SEÇÃO: SERVIÇOS ===== -->
+<section class="secao secao--cinza" id="servicos" aria-label="Serviços">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Nossos serviços</span>
+      <h2>Todos os tipos de serviços residenciais</h2>
+      <p>Um só contato resolve: do quadro elétrico ao portão eletrônico, do vazamento à reforma. Peça um orçamento pelo WhatsApp.</p>
+    </div>
+    <div class="grade-servicos">
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <h3>Eletricista Predial e Residencial</h3>
+        <p>Instalações e manutenções elétricas residenciais e prediais, conforme as normas técnicas e de segurança aplicáveis (NBR 5410 e NR-10).</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> residências, prédios e condomínios.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20servi%C3%A7o%20el%C3%A9trico%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg></div>
+        <h3>Montador de Móveis</h3>
+        <p>Montagem, instalação, desmontagem e ajustes de móveis residenciais, com cuidado e acabamento limpo.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> quem comprou móveis novos ou vai mudar de casa.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20montagem%20de%20m%C3%B3veis%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><circle cx="12" cy="14" r="2.6"/></svg></div>
+        <h3>Instalador Hidráulico Residencial</h3>
+        <p>Instalações, manutenções e reparos em sistemas hidráulicos, sanitários e de abastecimento residencial.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> residências com vazamento, troca de louças ou nova instalação.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20servi%C3%A7o%20hidr%C3%A1ulico%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Instalador de Mídia / Telecom</h3>
+        <p>Instalação e configuração de antenas, roteadores, receptores via satélite, TV e cabeamento de comunicação.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> quem quer internet e TV funcionando em todos os cômodos.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20instala%C3%A7%C3%A3o%20de%20antena%20e%20telecom%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1.5M13.5 9H15M9 13h1.5M13.5 13H15M10 21v-3h4v3"/></svg></div>
+        <h3>Profissional da Construção Civil</h3>
+        <p>Execução de serviços de alvenaria, reboco, pisos, revestimentos e reformas em geral.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> quem vai construir, ampliar ou reformar a casa.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20constru%C3%A7%C3%A3o%20ou%20reforma%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8.5A2.5 2.5 0 0 1 4.5 6h15A2.5 2.5 0 0 1 22 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5v-7z"/><circle cx="12" cy="12" r="3.2"/><path d="M8 21h8"/></svg></div>
+        <h3>Instalador de Sistema / CFTV</h3>
+        <p>Instalação e manutenção de sistemas de CFTV e câmeras de segurança, com cabeamento e Wi-Fi.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> residências e condomínios que querem mais segurança.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20CFTV%20e%20c%C3%A2meras%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div>
+        <h3>Segurança Eletrônica</h3>
+        <p>Instalação e manutenção de cerca elétrica, portões eletrônicos, interfones, controles de acesso e motores de portões.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> quem quer proteger a casa e automatizar o portão.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20seguran%C3%A7a%20eletr%C3%B4nica%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+      <article class="cartao-servico revelar">
+        <div class="cartao-servico__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l9-11 9 11"/><path d="M6 21h12"/></svg></div>
+        <h3>Instalador de Calhas e Rufos</h3>
+        <p>Montagem, instalação, manutenção e ajustes de calhas e rufos, para a água da chuva ir para o lugar certo.</p>
+        <p class="cartao-servico__paraquem"><strong>Para quem é:</strong> casas com goteira, infiltração ou telhado novo.</p>
+        <a class="botao botao--principal" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20calhas%20e%20rufos%20com%20a%20IMR." target="_blank" rel="noopener">Pedir orçamento</a>
+      </article>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-col">
-    <h4>Padrão Elétrica</h4>
-    <p>Instalações e manutenções elétricas residenciais e prediais com qualidade e segurança.</p>
+<!-- ===== SEÇÃO: ÁREAS DE ATUAÇÃO ===== -->
+<section class="secao" id="areas" aria-label="Áreas de atuação">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Onde atuamos</span>
+      <h2>Áreas de atuação</h2>
+      <p>Em linguagem simples: o que a IMR faz em cada área da sua casa.</p>
+    </div>
+    <div class="grade-areas">
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>Elétrica</h3>
+        <p>Quadro de disjuntores, fiação, tomadas, interruptores, iluminação e chuveiro. Tudo conforme a NBR 5410 e a NR-10, com teste ao final do serviço.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/><circle cx="12" cy="14" r="2.6"/></svg>Hidráulica</h3>
+        <p>Água fria e quente, esgoto, caixa d'água, torneiras, vasos e chuveiros. Vazamento, entupimento e instalação nova, sem sujeira desnecessária.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1.5M13.5 9H15M9 13h1.5M13.5 13H15M10 21v-3h4v3"/></svg>Construção e reformas</h3>
+        <p>Alvenaria, reboco, piso, revestimento e reforma completa. Do pequeno reparo à reforma do banheiro ou da cozinha.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5A2.5 2.5 0 0 1 4.5 6h15A2.5 2.5 0 0 1 22 8.5v7a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 15.5v-7z"/><circle cx="12" cy="12" r="3.2"/></svg>Segurança eletrônica e CFTV</h3>
+        <p>Câmeras, cerca elétrica, interfone, controle de acesso e motor de portão. Você acompanha tudo pelo celular.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Telecom e mídia</h3>
+        <p>Antena, roteador, TV e cabeamento de rede. Sinal forte em todos os cômodos, com os cabos organizados e escondidos.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12l-2.5-2.5 2.7-3.2z"/></svg>Montagem de móveis</h3>
+        <p>Guarda-roupa, painel, cama, mesa e cozinha planejada. Montagem firme, nivelada e com todos os parafusos no lugar.</p>
+      </article>
+      <article class="area revelar">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l9-11 9 11"/><path d="M6 21h12"/></svg>Calhas e rufos</h3>
+        <p>Calha e rufo sob medida, instalados e vedados. Acaba com goteira, mancha na parede e água empoçada no quintal.</p>
+      </article>
+    </div>
   </div>
-  <div class="footer-col">
-    <h4>Serviços</h4>
-    <a href="#servicos">Instalações Residenciais</a>
-    <a href="#servicos">Manutenção Elétrica</a>
-    <a href="#servicos">Câmeras CFTV</a>
-    <a href="#servicos">Motores de Portão</a>
-    <a href="#servicos">Luminárias LED</a>
+</section>
+
+<!-- ===== SEÇÃO: OBRAS (portfólio) ===== -->
+<section class="secao secao--cinza" id="portfolio" aria-label="Obras">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Portfólio</span>
+      <h2>Obras e serviços executados</h2>
+      <p>Segurança, prazo e garantia em cada serviço. Toque numa foto para ampliar. <!-- TROCAR: substituir as fotos e os detalhes por obras reais da IMR --></p>
+    </div>
+    <div class="filtros" role="group" aria-label="Filtrar obras por tipo">
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="eletrica" aria-pressed="false">Elétrica</button>
+      <button type="button" data-filtro="hidraulica" aria-pressed="false">Hidráulica</button>
+      <button type="button" data-filtro="construcao" aria-pressed="false">Construção</button>
+      <button type="button" data-filtro="seguranca" aria-pressed="false">Segurança / CFTV</button>
+    </div>
+    <div class="grade-obras" id="grade-obras">
+      <button type="button" class="obra revelar" data-categoria="eletrica" data-legenda="Quadro de disjuntores — serviço de elétrica">
+        <span class="obra__categoria">Elétrica</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/electrician-fixing-an-opened-switchboard-257736/, Pixabay -->
+        <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Mão de eletricista trabalhando em quadro de disjuntores com fios coloridos" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Quadro de disjuntores</h3><p>Revisão e organização do quadro — elétrica</p></span>
+      </button>
+      <button type="button" class="obra revelar" data-categoria="eletrica" data-legenda="Caixa de disjuntores — serviço de elétrica">
+        <span class="obra__categoria">Elétrica</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/a-man-working-on-an-electric-switch-breakers-10871737/, Annas Zakaria -->
+        <img src="https://images.pexels.com/photos/10871737/pexels-photo-10871737.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eletricista de luvas trabalhando com segurança em caixa de disjuntores" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Caixa de disjuntores</h3><p>Instalação e proteção — elétrica</p></span>
+      </button>
+      <button type="button" class="obra revelar" data-categoria="hidraulica" data-legenda="Tubulação de aço — serviço de hidráulica">
+        <span class="obra__categoria">Hidráulica</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/plumber-installs-pipe-fittings-6419128/, Anıl Karakaya -->
+        <img src="https://images.pexels.com/photos/6419128/pexels-photo-6419128.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Encanador instalando conexões de tubulação de aço" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Tubulação de aço</h3><p>Instalação de conexões — hidráulica</p></span>
+      </button>
+      <button type="button" class="obra revelar" data-categoria="hidraulica" data-legenda="Tubulação de radiador — serviço de hidráulica">
+        <span class="obra__categoria">Hidráulica</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/, Sergei Starostin -->
+        <img src="https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Encanador profissional instalando tubulação com ferramentas especializadas" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Tubulação de radiador</h3><p>Instalação com ferramentas — hidráulica</p></span>
+      </button>
+      <button type="button" class="obra revelar" data-categoria="construcao" data-legenda="Parede de tijolos — obra de construção">
+        <span class="obra__categoria">Construção</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/faceless-male-builder-working-on-construction-site-4515180/, Lucas Pezeta -->
+        <img src="https://images.pexels.com/photos/4515180/pexels-photo-4515180.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Pedreiro construindo parede de tijolos em obra" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Parede de tijolos</h3><p>Alvenaria em obra — construção</p></span>
+      </button>
+      <button type="button" class="obra revelar" data-categoria="seguranca" data-legenda="Câmera CFTV instalada — segurança">
+        <span class="obra__categoria">Segurança / CFTV</span>
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/cctv-camera-mounted-on-the-wall-13072973/, Towfiqu barbhuiya -->
+        <img src="https://images.pexels.com/photos/13072973/pexels-photo-13072973.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Câmera de segurança CFTV instalada em parede externa moderna" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+        <span class="obra__legenda"><h3>Câmera CFTV</h3><p>Câmera instalada na parede — segurança</p></span>
+      </button>
+    </div>
+    <p class="formulario__nota" style="text-align:center;margin-top:1.4rem">Responsável técnico: <span class="marcador-preencher">[PREENCHER: nome e CREA/CAU do responsável técnico]</span> <!-- TROCAR: informar o responsável técnico e o registro --></p>
   </div>
-  <div class="footer-col">
-    <h4>Contato</h4>
-    <p>📞 (84) 99924-5817</p>
-    <p>✉️ padraoeletrica1000@gmail.com</p>
-    <p>🕐 Seg. a Sex. — 8h às 17h</p>
+</section>
+
+<!-- ===== SEÇÃO: GALERIA ===== -->
+<section class="secao" id="galeria" aria-label="Galeria de fotos">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Galeria</span>
+      <h2>A IMR em ação</h2>
+      <p>Um pouco do nosso dia a dia nos serviços. Toque numa foto para ampliar.</p>
+    </div>
+    <div class="grade-galeria" id="grade-galeria">
+      <button type="button" class="galeria__item revelar" data-legenda="Eletricista reparando tomadas e plugues">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/an-electrician-using-pliers-to-repair-the-ac-power-plugs-and-sockets-5691590/, Ksenia Chernaya -->
+        <img src="https://images.pexels.com/photos/5691590/pexels-photo-5691590.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eletricista usando alicate para reparar tomadas e plugues" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+      <button type="button" class="galeria__item revelar" data-legenda="Eletricista medindo tensão com multímetro">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/electrician-working-with-multimeter-in-workshop-33531830/, Bulat843 -->
+        <img src="https://images.pexels.com/photos/33531830/pexels-photo-33531830.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eletricista usando multímetro para medir tensão" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+      <button type="button" class="galeria__item revelar" data-legenda="Eletricista reparando linhas elétricas">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/electrician-working-on-power-lines-38760190/, Matheus Bertelli -->
+        <img src="https://images.pexels.com/photos/38760190/pexels-photo-38760190.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Eletricista reparando linhas elétricas em escada sob céu azul" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+      <button type="button" class="galeria__item revelar" data-legenda="Montagem de móvel de madeira">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/close-up-of-married-man-assembling-furniture-5217135/, Yan Krukau -->
+        <img src="https://images.pexels.com/photos/5217135/pexels-photo-5217135.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Montagem de móvel de madeira em ambiente residencial" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+      <button type="button" class="galeria__item revelar" data-legenda="Trabalhador da construção em obra">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/construction-worker-at-building-site-in-safety-gear-32467381/, Harrun Muhammad -->
+        <img src="https://images.pexels.com/photos/32467381/pexels-photo-32467381.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Trabalhador da construção com colete e capacete em obra" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+      <button type="button" class="galeria__item revelar" data-legenda="Câmeras de segurança instaladas">
+        <!-- FOTO: Pexels, https://www.pexels.com/photo/white-cctv-camera-on-wall-354062/, Dom J -->
+        <img src="https://images.pexels.com/photos/354062/pexels-photo-354062.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Câmeras de segurança instaladas em parede de tijolos" width="800" height="600" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('foto-falhou')">
+      </button>
+    </div>
   </div>
-  <div class="footer-col">
-    <h4>Redes Sociais</h4>
-    <p>@padraoeletrica</p>
-    <div class="social">
-      <a href="https://www.facebook.com/padraoeletrica" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.13 8.44 9.94v-7.03H7.9v-2.91h2.54V9.91c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.81 8.44-4.94 8.44-9.94z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/padraoeletrica" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.24 2.22.41.56.21.96.47 1.38.89.42.42.68.82.89 1.38.17.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.8-.41 2.22-.21.56-.47.96-.89 1.38-.42.42-.82.68-1.38.89-.42.17-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.24-2.22-.41-.56-.21-.96-.47-1.38-.89-.42-.42-.68-.82-.89-1.38-.17-.42-.36-1.05-.41-2.22-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.24-1.8.41-2.22.21-.56.47-.96.89-1.38.42-.42.82-.68 1.38-.89.42-.17 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07zm0 1.62c-3.14 0-3.51.01-4.74.07-.98.04-1.51.21-1.86.34-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.13.35-.3.88-.34 1.86-.06 1.23-.07 1.6-.07 4.74s.01 3.51.07 4.74c.04.98.21 1.51.34 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.13.88.3 1.86.34 1.23.06 1.6.07 4.74.07s3.51-.01 4.74-.07c.98-.04 1.51-.21 1.86-.34.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.13-.35.3-.88.34-1.86.06-1.23.07-1.6.07-4.74s-.01-3.51-.07-4.74c-.04-.98-.21-1.51-.34-1.86-.18-.47-.4-.8-.75-1.15-.35-.35-.68-.57-1.15-.75-.35-.13-.88-.3-1.86-.34-1.23-.06-1.6-.07-4.74-.07zm0 4.27a5.95 5.95 0 1 1 0 11.9 5.95 5.95 0 0 1 0-11.9zm0 1.62a4.33 4.33 0 1 0 0 8.66 4.33 4.33 0 0 0 0-8.66zm6.41-2.4a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z"/></svg>
-      </a>
-      <a href="https://wa.me/5584999245817?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.47 14.38c-.29-.15-1.71-.84-1.97-.94-.27-.1-.46-.15-.65.15-.2.29-.75.94-.92 1.13-.17.2-.34.22-.63.07-.29-.15-1.22-.45-2.32-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.6.15-.15.34-.39.5-.59.17-.19.22-.34.34-.56.11-.22.06-.41-.03-.56-.1-.15-.85-2.05-1.04-2.4-.18-.34-.39-.3-.55-.31-.15-.01-.34-.01-.51-.01-.17 0-.46.06-.71.32-.25.25-.95.94-.95 2.29 0 1.35.97 2.65 1.11 2.84.15.19 1.96 3.1 4.86 4.21 2.91 1.11 2.91.74 3.43.69.52-.05 1.71-.7 1.95-1.38.24-.69.24-1.28.17-1.39-.07-.12-.27-.19-.56-.34zM12.01 2C6.49 2 2 6.48 2 12c0 1.96.58 3.79 1.58 5.34L2.06 22l4.79-1.49A9.94 9.94 0 0 0 12.01 22c5.52 0 10-4.48 10-10s-4.48-10-10-10zm0 18.11c-1.7 0-3.27-.49-4.6-1.34l-.33-.21-3.18.99.99-3.1-.22-.34a8.09 8.09 0 0 1-1.27-4.31c0-4.5 3.65-8.16 8.61-8.16 4.6 0 8.34 3.66 8.34 8.16 0 4.5-3.74 8.31-8.34 8.31z"/></svg>
-      </a>
+</section>
+
+<!-- ===== SEÇÃO: DEPOIMENTOS ===== -->
+<section class="secao secao--cinza" id="depoimentos" aria-label="Depoimentos de clientes">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Depoimentos</span>
+      <h2>O que dizem os nossos clientes</h2>
+      <p>Ainda estamos reunindo os depoimentos dos nossos clientes. <!-- TROCAR: substituir os marcadores abaixo por depoimentos reais (texto + nome) --></p>
+    </div>
+    <div class="depoimentos__carrossel" id="carrossel-depoimentos">
+      <article class="depoimento depoimento--preencher revelar">
+        <div class="depoimento__estrelas" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+        <blockquote><span class="marcador-preencher">[PREENCHER: depoimento de cliente — texto]</span></blockquote>
+        <p class="depoimento__autor"><span class="marcador-preencher">[PREENCHER: nome do cliente]</span> <small>Cliente IMR — Mossoró/RN</small></p>
+      </article>
+      <article class="depoimento depoimento--preencher revelar">
+        <div class="depoimento__estrelas" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+        <blockquote><span class="marcador-preencher">[PREENCHER: depoimento de cliente — texto]</span></blockquote>
+        <p class="depoimento__autor"><span class="marcador-preencher">[PREENCHER: nome do cliente]</span> <small>Cliente IMR — Mossoró/RN</small></p>
+      </article>
+      <article class="depoimento depoimento--preencher revelar">
+        <div class="depoimento__estrelas" aria-label="Avaliação: 5 de 5 estrelas">★★★★★</div>
+        <blockquote><span class="marcador-preencher">[PREENCHER: depoimento de cliente — texto]</span></blockquote>
+        <p class="depoimento__autor"><span class="marcador-preencher">[PREENCHER: nome do cliente]</span> <small>Cliente IMR — Tibau/RN</small></p>
+      </article>
+    </div>
+    <div class="depoimentos__controles">
+      <button type="button" class="botao-seta" id="depoimento-anterior" aria-label="Depoimento anterior">‹</button>
+      <a class="botao botao--azul" href="https://maps.app.goo.gl/Wr19QFshXtqtkFyD6" target="_blank" rel="noopener">Ver avaliações no Google</a>
+      <button type="button" class="botao-seta" id="depoimento-proximo" aria-label="Próximo depoimento">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: AGENDAMENTO ===== -->
+<section class="secao" id="agendamento" aria-label="Agendamento e solicitação de orçamento">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Agendamento</span>
+      <h2>Solicitar orçamento</h2>
+      <p>Preencha os dados e envie pelo WhatsApp. Respondemos em horário comercial, de segunda a sexta, das 8h às 17h.</p>
+    </div>
+    <div class="agendamento__caixa revelar">
+      <form class="formulario formulario--duas-colunas" id="form-agendamento" novalidate>
+        <div class="campo">
+          <label for="ag-nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input type="text" id="ag-nome" name="nome" required autocomplete="name" placeholder="Seu nome">
+        </div>
+        <div class="campo">
+          <label for="ag-telefone">Telefone / WhatsApp <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input type="tel" id="ag-telefone" name="telefone" required autocomplete="tel" placeholder="(84) 99999-9999" pattern="[\d\s()+\-]{10,}">
+        </div>
+        <div class="campo">
+          <label for="ag-servico">Serviço <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="ag-servico" name="servico" required>
+            <option value="" selected>Escolha o serviço</option>
+            <option>Eletricista predial e residencial</option>
+            <option>Montador de móveis</option>
+            <option>Instalador hidráulico residencial</option>
+            <option>Instalador de mídia / telecom</option>
+            <option>Construção civil / reforma</option>
+            <option>CFTV / câmeras de segurança</option>
+            <option>Segurança eletrônica / portões</option>
+            <option>Calhas e rufos</option>
+            <option>Outro serviço</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ag-cidade">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <select id="ag-cidade" name="cidade" required>
+            <option value="Mossoró" selected>Mossoró</option>
+            <option value="Tibau">Tibau</option>
+            <option value="Outra">Outra cidade da região</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ag-data">Data preferida</label>
+          <input type="date" id="ag-data" name="data">
+        </div>
+        <div class="campo">
+          <label for="ag-horario">Horário preferido</label>
+          <select id="ag-horario" name="horario">
+            <option value="" selected>Qualquer horário comercial</option>
+            <option>Manhã (8h às 12h)</option>
+            <option>Tarde (13h às 17h)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ag-metragem">Metragem aproximada (opcional)</label>
+          <input type="text" id="ag-metragem" name="metragem" placeholder="Ex.: 80 m²">
+        </div>
+        <div class="campo">
+          <label for="ag-prazo">Prazo desejado (opcional)</label>
+          <input type="text" id="ag-prazo" name="prazo" placeholder="Ex.: até o fim do mês">
+        </div>
+        <div class="campo campo--largo">
+          <label for="ag-observacao">Observação</label>
+          <textarea id="ag-observacao" name="observacao" placeholder="Conte um pouco do que precisa: o que está acontecendo, onde é o serviço, alguma urgência..."></textarea>
+        </div>
+        <div class="formulario__botoes campo--largo">
+          <button type="submit" class="botao botao--whatsapp">Enviar pelo WhatsApp</button>
+        </div>
+        <p class="formulario__nota campo--largo">Ao enviar, a mensagem é montada com os seus dados e aberta no WhatsApp da IMR. Nenhum dado é guardado neste site.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEÇÃO: CONTATO ===== -->
+<section class="secao secao--cinza" id="contato" aria-label="Contato">
+  <div class="container">
+    <div class="cabecalho-secao revelar">
+      <span class="etiqueta">Contato</span>
+      <h2>Fale com a IMR</h2>
+      <p>WhatsApp, telefone, e-mail ou o formulário abaixo. Atendemos Mossoró e Tibau.</p>
+    </div>
+    <div class="contato__grade">
+      <div class="contato__info revelar">
+        <h3>Informações de contato</h3>
+        <ul class="contato__lista">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span><strong>WhatsApp / Telefone</strong><br><a href="tel:+5584999245817">(84) 99924-5817</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><strong>E-mail</strong><br><a href="mailto:imr2029c@gmail.com">imr2029c@gmail.com</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span><strong>Endereço</strong><br>Rua Antônio Pereira Batista, nº 80, bairro Santa Júlia, Mossoró-RN</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Horário</strong><br>Seg. a Sex., 8h às 17h</span></li>
+        </ul>
+        <h3>Redes sociais</h3>
+        <div class="redes-sociais">
+          <a href="https://www.instagram.com/imr.mossoro" target="_blank" rel="noopener">Instagram @imr.mossoro</a>
+          <a href="https://www.facebook.com/jairalmeidagomes" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.linkedin.com/in/jair-almeida-108ba5211/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.tiktok.com/@jairalmeida65" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.youtube.com/@IMR-Instalações_Manutenções" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <!-- Mapa do Google — link curto: https://maps.app.goo.gl/Wr19QFshXtqtkFyD6 -->
+        <iframe class="mapa" src="https://www.google.com/maps?q=Rua%20Ant%C3%B4nio%20Pereira%20Batista%2C%2080%2C%20Santa%20J%C3%BAlia%2C%20Mossor%C3%B3%20-%20RN&amp;output=embed" title="Mapa: IMR-Instalações e Manutenções — Rua Antônio Pereira Batista, nº 80, Mossoró-RN" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="revelar">
+        <form class="formulario agendamento__caixa" id="form-contato" action="https://formspree.io/f/SEU_ID" method="POST"><!-- TROCAR: substituir SEU_ID pelo ID do formulário no Formspree -->
+          <div class="campo">
+            <label for="ct-nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" id="ct-nome" name="nome" required autocomplete="name" placeholder="Seu nome">
+          </div>
+          <div class="campo">
+            <label for="ct-email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="email" id="ct-email" name="email" required autocomplete="email" placeholder="seu@email.com">
+          </div>
+          <div class="campo">
+            <label for="ct-telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="ct-telefone" name="telefone" autocomplete="tel" placeholder="(84) 99999-9999">
+          </div>
+          <div class="campo">
+            <label for="ct-mensagem">Mensagem <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <textarea id="ct-mensagem" name="mensagem" required placeholder="Escreva aqui o que você precisa..."></textarea>
+          </div>
+          <div class="formulario__botoes">
+            <button type="submit" class="botao botao--principal">Enviar mensagem</button>
+            <button type="button" class="botao botao--whatsapp" id="botao-contato-whatsapp">Enviar pelo WhatsApp</button>
+          </div>
+          <p class="formulario__nota">O envio por e-mail depende do Formspree configurado. <!-- TROCAR: criar o formulário no Formspree e trocar SEU_ID acima --> Se preferir, use o botão do WhatsApp, que funciona na hora.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAIXA DE CHAMADA FINAL ===== -->
+<section class="chamada-final" aria-label="Chamada final">
+  <div class="container revelar">
+    <h2>Precisa de um serviço em casa?</h2>
+    <p>Chame a IMR no WhatsApp agora e receba um orçamento. A sua casa em boas mãos.</p>
+    <a class="botao botao--whatsapp botao--grande" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20IMR." target="_blank" rel="noopener">Solicitar orçamento no WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<!-- ===== RODAPÉ ===== -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__grade">
+      <div>
+        <a class="logo" href="#inicio" aria-label="IMR-Instalações e Manutenções — voltar ao início">
+          <img src="logo.png" alt="IMR-Instalações e Manutenções" width="200" height="52" loading="lazy" onerror="this.style.display='none';document.getElementById('logo-texto-rodape').style.display='inline-block'">
+          <span class="logo__texto" id="logo-texto-rodape">IMR<span> Instalações e Manutenções</span></span>
+        </a>
+        <p style="margin-top:1rem">Instalações e manutenções residenciais em Mossoró e Tibau. A sua casa em boas mãos.</p>
+        <p>Registros: <span class="marcador-preencher">[PREENCHER: CNPJ / registro da empresa]</span> <!-- TROCAR: informar CNPJ ou registro --></p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#areas">Áreas de atuação</a></li>
+          <li><a href="#portfolio">Obras</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#agendamento">Solicitar orçamento</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="tel:+5584999245817">(84) 99924-5817</a></li>
+          <li><a href="mailto:imr2029c@gmail.com">imr2029c@gmail.com</a></li>
+          <li>Rua Antônio Pereira Batista, nº 80, Santa Júlia, Mossoró-RN</li>
+          <li>Seg. a Sex., 8h às 17h</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Redes sociais</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/imr.mossoro" target="_blank" rel="noopener">Instagram @imr.mossoro</a></li>
+          <li><a href="https://www.facebook.com/jairalmeidagomes" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/jair-almeida-108ba5211/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.tiktok.com/@jairalmeida65" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@IMR-Instalações_Manutenções" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape__creditos-foto">Fotos: Pexels (Unsplash e Pexels). Créditos completos junto a cada foto no código da página.</p>
+    <div class="rodape__base">
+      <span>© 2026 IMR-Instalações e Manutenções</span>
+      <a href="#" id="link-privacidade-rodape">Política de Privacidade</a>
     </div>
   </div>
 </footer>
-<div class="footer-bottom">
-  Sempre prezando pela qualidade e segurança. © Padrão Elétrica.
+
+<!-- Botão flutuante de WhatsApp -->
+<a class="whatsapp-flutuante" href="https://wa.me/5584999245817?text=Ol%C3%A1!%20Quero%20solicitar%20um%20or%C3%A7amento%20com%20a%20IMR." target="_blank" rel="noopener" aria-label="Conversar com a IMR no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+</a>
+
+<!-- Botão voltar ao topo -->
+<button type="button" class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
+
+<!-- Aviso de cookies (LGPD) -->
+<div class="aviso-cookies" id="aviso-cookies" hidden>
+  <div class="container">
+    <p>Usamos cookies para melhorar a sua experiência neste site. Você pode aceitar ou recusar. Saiba mais na nossa <a href="#" id="link-privacidade-cookies">Política de Privacidade</a>.</p>
+    <div class="aviso-cookies__botoes">
+      <button type="button" class="botao botao--principal" id="cookies-aceitar">Aceitar</button>
+      <button type="button" class="botao botao--contorno" id="cookies-recusar">Recusar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Janela da Política de Privacidade (LGPD) -->
+<dialog id="dialogo-privacidade" aria-labelledby="titulo-privacidade">
+  <div class="dialogo__cabecalho">
+    <h2 id="titulo-privacidade">Política de Privacidade</h2>
+    <button type="button" class="botao-fechar" data-fechar-dialogo="dialogo-privacidade" aria-label="Fechar política de privacidade">✕</button>
+  </div>
+  <div class="dialogo__corpo">
+    <h3>1. Quem somos</h3>
+    <p>A IMR-Instalações e Manutenções, com sede na Rua Antônio Pereira Batista, nº 80, bairro Santa Júlia, Mossoró-RN, e-mail imr2029c@gmail.com, é a responsável por este site.</p>
+    <h3>2. Quais dados coletamos</h3>
+    <p>Coletamos apenas os dados que você nos envia pelos formulários deste site (nome, telefone, e-mail, cidade e mensagem) e os dados necessários para o funcionamento do site, como a sua escolha sobre cookies.</p>
+    <h3>3. Para que usamos os dados</h3>
+    <p>Usamos os seus dados somente para responder ao seu contato, montar o seu orçamento e agendar o serviço. Não vendemos, não alugamos e não compartilhamos os seus dados com terceiros para fins de marketing.</p>
+    <h3>4. Cookies</h3>
+    <p>Este site usa apenas um registro local no seu navegador para lembrar se você aceitou ou recusou os cookies. Não usamos cookies de rastreamento de terceiros. Você pode mudar a sua escolha apagando os dados do site no seu navegador.</p>
+    <h3>5. Seus direitos (LGPD)</h3>
+    <p>Você tem o direito de confirmar, acessar, corrigir e pedir a exclusão dos seus dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Para isso, fale com a gente pelo e-mail imr2029c@gmail.com ou pelo WhatsApp (84) 99924-5817.</p>
+    <h3>6. Segurança</h3>
+    <p>Tratamos os seus dados com cuidado e os mantemos somente pelo tempo necessário para atender ao seu pedido.</p>
+    <h3>7. Alterações</h3>
+    <p>Esta política pode ser atualizada. A versão atual é sempre a publicada nesta página. Última atualização: dezembro de 2026.</p>
+  </div>
+</dialog>
+
+<!-- Lightbox (Obras e Galeria) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button type="button" class="lightbox__fechar" id="lightbox-fechar" aria-label="Fechar foto">✕</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-legenda"></figcaption>
+  </figure>
+  <div class="lightbox__navegacao">
+    <button type="button" class="botao-seta" id="lightbox-anterior" aria-label="Foto anterior">‹</button>
+    <button type="button" class="botao-seta" id="lightbox-proximo" aria-label="Próxima foto">›</button>
+  </div>
 </div>
 
 <script>
-async function enviarFormulario() {
-  const nome = document.getElementById('nome').value.trim();
-  const whatsapp = document.getElementById('whatsapp').value.trim();
-  const email = document.getElementById('email-input').value.trim();
-  const msg = document.getElementById('mensagem').value.trim();
-  const btn = document.getElementById('btn-enviar');
-  const sucesso = document.getElementById('msg-sucesso');
+/* ============================================================
+   IMR — JavaScript (puro, funções pequenas, comentadas)
+   ============================================================ */
+(function () {
+  'use strict';
 
-  if (!nome || !msg) {
-    alert('Por favor, preencha pelo menos o nome e a mensagem.');
-    return;
+  /* ---------- 1. Header que encolhe ao rolar ---------- */
+  var cabecalho = document.getElementById('cabecalho');
+  var botaoTopo = document.getElementById('voltar-topo');
+  function aoRolar() {
+    var rolado = window.scrollY > 40;
+    cabecalho.classList.toggle('cabecalho--encolhido', rolado);
+    botaoTopo.classList.toggle('visivel', window.scrollY > 500);
   }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  aoRolar();
 
-  btn.disabled = true;
-  btn.textContent = 'Enviando...';
+  /* ---------- 2. Menu hambúrguer no celular ---------- */
+  var botaoMenu = document.getElementById('botao-menu');
+  var menu = document.getElementById('menu-principal');
+  function fecharMenu() {
+    menu.classList.remove('aberto');
+    botaoMenu.setAttribute('aria-expanded', 'false');
+    botaoMenu.setAttribute('aria-label', 'Abrir menu');
+  }
+  botaoMenu.addEventListener('click', function () {
+    var aberto = menu.classList.toggle('aberto');
+    botaoMenu.setAttribute('aria-expanded', String(aberto));
+    botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+  /* Fecha o menu ao clicar num link */
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', fecharMenu);
+  });
+  /* Fecha o menu com Esc */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { fecharMenu(); fecharLightbox(); }
+  });
 
-  // Envia para o Formspree (notificação por e-mail)
-  try {
-    await fetch('https://formspree.io/f/xdarelnd', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Serviços da Elétrica Padrão',
-        nome: nome,
-        whatsapp: whatsapp,
-        email: email,
-        mensagem: msg
-      })
+  /* ---------- 3. Link ativo conforme a seção visível ---------- */
+  var linksMenu = menu.querySelectorAll('a[href^="#"]');
+  var secoes = ['sobre', 'servicos', 'areas', 'portfolio', 'galeria', 'contato']
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var observadorMenu = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (entrada) {
+      if (!entrada.isIntersecting) return;
+      var id = '#' + entrada.target.id;
+      linksMenu.forEach(function (link) {
+        link.classList.toggle('ativo', link.getAttribute('href') === id);
+      });
     });
-  } catch (e) {
-    console.error('Erro ao enviar para Formspree:', e);
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secoes.forEach(function (secao) { observadorMenu.observe(secao); });
+
+  /* ---------- 4. Animação de entrada ao rolar ---------- */
+  var prefereMenosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var itensRevelar = document.querySelectorAll('.revelar');
+  if (prefereMenosMovimento) {
+    itensRevelar.forEach(function (el) { el.classList.add('visivel'); });
+  } else {
+    var observadorRevelar = new IntersectionObserver(function (entradas, obs) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+          obs.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    itensRevelar.forEach(function (el) { observadorRevelar.observe(el); });
   }
 
-  // Exibe mensagem de sucesso
-  btn.textContent = 'Enviado!';
-  sucesso.style.display = 'block';
+  /* ---------- 5. Filtro das obras ---------- */
+  var botoesFiltro = document.querySelectorAll('.filtros button');
+  var obras = document.querySelectorAll('.obra');
+  botoesFiltro.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      var filtro = botao.getAttribute('data-filtro');
+      botoesFiltro.forEach(function (b) { b.setAttribute('aria-pressed', String(b === botao)); });
+      obras.forEach(function (obra) {
+        var mostrar = filtro === 'todos' || obra.getAttribute('data-categoria') === filtro;
+        obra.hidden = !mostrar;
+      });
+    });
+  });
 
-  // Limpa os campos
-  document.getElementById('nome').value = '';
-  document.getElementById('whatsapp').value = '';
-  document.getElementById('email-input').value = '';
-  document.getElementById('mensagem').value = '';
+  /* ---------- 6. Lightbox (Obras e Galeria) ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxLegenda = document.getElementById('lightbox-legenda');
+  var itensLightbox = [];
+  var indiceAtual = 0;
+  var ultimoFoco = null;
+  /* Coleta as imagens de obras e galeria na ordem em que aparecem */
+  document.querySelectorAll('.obra, .galeria__item').forEach(function (item) {
+    var img = item.querySelector('img');
+    if (!img) return;
+    itensLightbox.push({
+      src: img.getAttribute('src'),
+      alt: img.getAttribute('alt') || '',
+      legenda: item.getAttribute('data-legenda') || img.getAttribute('alt') || ''
+    });
+    item.addEventListener('click', function () {
+      abrirLightbox(itensLightbox.length - 1);
+    });
+  });
+  function mostrarFoto(indice) {
+    indiceAtual = (indice + itensLightbox.length) % itensLightbox.length;
+    var item = itensLightbox[indiceAtual];
+    lightboxImg.setAttribute('src', item.src);
+    lightboxImg.setAttribute('alt', item.alt);
+    lightboxLegenda.textContent = item.legenda;
+  }
+  function abrirLightbox(indice) {
+    ultimoFoco = document.activeElement;
+    mostrarFoto(indice);
+    lightbox.hidden = false;
+    lightbox.classList.add('aberto');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightbox-fechar').focus();
+  }
+  function fecharLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    lightbox.classList.remove('aberto');
+    document.body.style.overflow = '';
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  document.getElementById('lightbox-fechar').addEventListener('click', fecharLightbox);
+  document.getElementById('lightbox-anterior').addEventListener('click', function () { mostrarFoto(indiceAtual - 1); });
+  document.getElementById('lightbox-proximo').addEventListener('click', function () { mostrarFoto(indiceAtual + 1); });
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) fecharLightbox(); });
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.hidden) return;
+    if (e.key === 'ArrowLeft') mostrarFoto(indiceAtual - 1);
+    if (e.key === 'ArrowRight') mostrarFoto(indiceAtual + 1);
+  });
+  /* Swipe (dedo) no lightbox */
+  var toqueInicioX = null;
+  lightbox.addEventListener('touchstart', function (e) { toqueInicioX = e.changedTouches[0].clientX; }, { passive: true });
+  lightbox.addEventListener('touchend', function (e) {
+    if (toqueInicioX === null) return;
+    var dx = e.changedTouches[0].clientX - toqueInicioX;
+    if (Math.abs(dx) > 40) mostrarFoto(indiceAtual + (dx < 0 ? 1 : -1));
+    toqueInicioX = null;
+  }, { passive: true });
 
-  // Abre WhatsApp
-  const texto = encodeURIComponent('Olá! Me chamo ' + nome + '. ' + msg);
-  window.open('https://wa.me/5584999245817?text=' + texto, '_blank');
+  /* ---------- 7. Carrossel de depoimentos ---------- */
+  var carrossel = document.getElementById('carrossel-depoimentos');
+  document.getElementById('depoimento-anterior').addEventListener('click', function () {
+    carrossel.scrollBy({ left: -carrossel.clientWidth * 0.7, behavior: prefereMenosMovimento ? 'auto' : 'smooth' });
+  });
+  document.getElementById('depoimento-proximo').addEventListener('click', function () {
+    carrossel.scrollBy({ left: carrossel.clientWidth * 0.7, behavior: prefereMenosMovimento ? 'auto' : 'smooth' });
+  });
 
-  // Reabilita botão após 5 segundos
-  setTimeout(() => {
-    btn.disabled = false;
-    btn.textContent = 'Enviar Mensagem';
-  }, 5000);
-}
+  /* ---------- 8. Agendamento: monta a mensagem e abre o WhatsApp ---------- */
+  var formAgendamento = document.getElementById('form-agendamento');
+  formAgendamento.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!formAgendamento.checkValidity()) { formAgendamento.reportValidity(); return; }
+    var dados = new FormData(formAgendamento);
+    var linhas = ['Olá! Quero solicitar um orçamento com a IMR.', ''];
+    linhas.push('Nome: ' + dados.get('nome'));
+    linhas.push('Telefone: ' + dados.get('telefone'));
+    linhas.push('Serviço: ' + dados.get('servico'));
+    linhas.push('Cidade: ' + dados.get('cidade'));
+    if (dados.get('data')) linhas.push('Data preferida: ' + dados.get('data'));
+    if (dados.get('horario')) linhas.push('Horário preferido: ' + dados.get('horario'));
+    if (dados.get('metragem')) linhas.push('Metragem: ' + dados.get('metragem'));
+    if (dados.get('prazo')) linhas.push('Prazo desejado: ' + dados.get('prazo'));
+    if (dados.get('observacao')) linhas.push('Observação: ' + dados.get('observacao'));
+    var url = 'https://wa.me/5584999245817?text=' + encodeURIComponent(linhas.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------- 9. Contato: alternativa pelo WhatsApp ---------- */
+  document.getElementById('botao-contato-whatsapp').addEventListener('click', function () {
+    var nome = document.getElementById('ct-nome').value.trim();
+    var mensagem = document.getElementById('ct-mensagem').value.trim();
+    var telefone = document.getElementById('ct-telefone').value.trim();
+    if (!nome || !mensagem) {
+      alert('Preencha pelo menos o nome e a mensagem para enviar pelo WhatsApp.');
+      return;
+    }
+    var texto = 'Olá! Meu nome é ' + nome + '.' + (telefone ? ' Meu telefone é ' + telefone + '.' : '') + '\n' + mensagem;
+    window.open('https://wa.me/5584999245817?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  /* ---------- 10. Voltar ao topo ---------- */
+  botaoTopo.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: prefereMenosMovimento ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- 11. Cookies (LGPD) — escolha salva no navegador ---------- */
+  var avisoCookies = document.getElementById('aviso-cookies');
+  var escolhaCookies = null;
+  try { escolhaCookies = localStorage.getItem('imr-cookies'); } catch (err) { escolhaCookies = null; }
+  if (!escolhaCookies) avisoCookies.hidden = false;
+  function salvarEscolhaCookies(escolha) {
+    try { localStorage.setItem('imr-cookies', escolha); } catch (err) { /* sem localStorage, só esconde o aviso */ }
+    avisoCookies.hidden = true;
+  }
+  document.getElementById('cookies-aceitar').addEventListener('click', function () { salvarEscolhaCookies('aceito'); });
+  document.getElementById('cookies-recusar').addEventListener('click', function () { salvarEscolhaCookies('recusado'); });
+
+  /* ---------- 12. Janela da Política de Privacidade ---------- */
+  var dialogoPrivacidade = document.getElementById('dialogo-privacidade');
+  function abrirPrivacidade(e) {
+    if (e) e.preventDefault();
+    if (typeof dialogoPrivacidade.showModal === 'function') dialogoPrivacidade.showModal();
+  }
+  document.getElementById('link-privacidade-rodape').addEventListener('click', abrirPrivacidade);
+  document.getElementById('link-privacidade-cookies').addEventListener('click', abrirPrivacidade);
+  document.querySelectorAll('[data-fechar-dialogo]').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      document.getElementById(botao.getAttribute('data-fechar-dialogo')).close();
+    });
+  });
+  dialogoPrivacidade.addEventListener('click', function (e) {
+    if (e.target === dialogoPrivacidade) dialogoPrivacidade.close();
+  });
+})();
 </script>
 </body>
 </html>
