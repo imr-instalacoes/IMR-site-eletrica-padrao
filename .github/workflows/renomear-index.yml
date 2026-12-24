@@ -18,5 +18,5 @@ jobs:
           git config user.email "imr-instalacoes@users.noreply.github.com"
           git add index.html
           git rm --cached site-imr-modelo-mathyas.html || true
-          git commit -m "Pin original do Google Maps e texto Google Maps no rodapé" || echo "Nada para commitar"
+          git commit -m "Google Maps com fonte maior no rodapé" || echo "Nada para commitar"
           git push
