@@ -1,0 +1,20 @@
+name: Renomear index
+on:
+  push:
+    paths:
+      - .github/workflows/renomear-index.yml
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Substituir index.html pelo novo arquivo
+        run: |
+          mv site-imr-modelo-mathyas.html index.html
+          git config user.name "imr-instalacoes"
+          git config user.email "imr-instalacoes@users.noreply.github.com"
+          git add -A
+          git commit -m "Rodapé sem fundo branco no logo e ícones no App, Maps e LinkedIn" || echo "sem alteracoes para commitar"
+          git push
